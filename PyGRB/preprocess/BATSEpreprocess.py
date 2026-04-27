@@ -13,8 +13,7 @@ from PyGRB.fetch.get_BATSE        import GetBATSEBurst
 from PyGRB.preprocess.abstract    import SignalFramework
 
 def make_GRB(**kwargs):
-    GRB = BATSESignal(**kwargs)
-    return GRB.return_GRB()
+    pass
 
 class BATSESignal(SignalFramework):
     """
@@ -108,17 +107,7 @@ class BATSESignal(SignalFramework):
 
     def _open_T90_excel(self):
         """ Open the BATSE 4B csv information file. """
-        xls_file = f'../data/BATSE_4B_catalogue.xls'
-        path = Path(__file__).parent / xls_file
-        cols = ['trigger_num', 't90', 't90_error', 't90_start']
-        dtypes = {  'trigger_num': np.int32, 't90' : np.float64,
-                    't90_error' : np.float64, 't90_start' : np.float64}
-        try:
-            table = pd.read_excel(path, sheet_name = 'batsegrb', header = 0,
-                                    usecols = cols, dtype = dtypes)
-            return table
-        except FileNotFoundError as fnf_error:
-                    print(fnf_error)
+        pass
 
     def _read_T90_table(self):
         """
@@ -127,17 +116,4 @@ class BATSESignal(SignalFramework):
         Throws an exception if the burst is not found in the T90 table.
         (i.e. no T90 exists for this burst).
         """
-        table = self._open_T90_excel()
-        self.burst_list     = table['trigger_num']
-        self.t90_list       = table['t90']
-        self.t90_err_list   = table['t90_error']
-        self.t90_st_list    = table['t90_start']
-        try:
-            self.t90 = float(self.t90_list[self.burst_list == self.burst])
-            self.t90_err = float(self.t90_err_list[self.burst_list == self.burst])
-            self.t90_st = float(self.t90_st_list[self.burst_list == self.burst])
-            self.end = self.t90_st + self.t90
-        except:
-             raise Exception('There is no T90 for this trigger in the BATSE 4B'
-                             'catalogue. Try `full` or enter custom times as a'
-                             'tuple, i.e. (start, end).')
+        pass

@@ -45,38 +45,20 @@ class MakeKeys(object):
         self.fill_keys_list()
 
     def _get_max_pulse(self):
-        max_pulse = 0
-        for count_list in self.rate_counts:
-            try:
-                if count_list[-1] > max_pulse:
-                    max_pulse = count_list[-1]
-            except:
-                pass
-        self.max_pulse = max_pulse
+        pass
 
     @staticmethod
     def get_channel_key(channel):
-        c_keys = ['a', 'b', 'c', 'd']
-        return c_keys[channel]
+        pass
 
     def fill_list(self, key_list, array):
-        return [f'{key_list[k]}_{i}_{self.c}' for k in range(len(key_list))
-                                              for i in array]
+        pass
 
     def fill_keys_list(self):
-        if self.lens:
-            self.keys += self.lens_list
-        self.keys += [f'background_{self.c}']
-        for p_list, p_type in zip(self.param_lists, self.rate_counts):
-            self.keys += self.fill_list(p_list, p_type)
+        pass
 
     def get_residual_list(self):
-        mylist = self.count_sg + self.count_bes
-        myarr  = np.array(mylist)
-        myarr  = np.unique(myarr)
-        mysort = np.sort(myarr)
-        mylist = [mysort[i] for i in range(len(mysort))]
-        self.residual_list = mylist
+        pass
 
     # @staticmethod
     # def test_pulse_keys(count_FRED, count_FREDx):

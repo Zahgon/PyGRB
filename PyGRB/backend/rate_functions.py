@@ -38,9 +38,7 @@ def gaussian_pulse(times, start, scale, sigma):
          Output array containing the pulse.
 
     """
-    rate = scale * np.exp(- np.power(times - start, 2.) / (
-                        2 * np.power(sigma, 2.) + MIN_FLOAT))
-    return rate
+    pass
 
 
 def FRED_pulse(times, start, scale, tau, xi):
@@ -73,12 +71,7 @@ def FRED_pulse(times, start, scale, tau, xi):
          Output array containing the pulse.
 
     """
-
-    rate = np.where(times - start <= 0, MIN_FLOAT, scale * np.exp( - xi * (
-            (tau / np.where(times - start <= 0,
-            times - start - MIN_FLOAT, times - start + MIN_FLOAT))
-         +  ((times - start) / (tau + MIN_FLOAT)) - 2.)))
-    return rate
+    pass
 
 
 def FRED_pulse_unnorm(times, start, scale, tau, xi):
@@ -111,12 +104,7 @@ def FRED_pulse_unnorm(times, start, scale, tau, xi):
          Output array containing the pulse.
 
     """
-
-    rate = np.where(times - start <= 0, MIN_FLOAT, scale * np.exp( - xi * (
-            (tau / np.where(times - start <= 0,
-            times - start - MIN_FLOAT, times - start + MIN_FLOAT))
-         +  ((times - start) / (tau + MIN_FLOAT)))))
-    return rate
+    pass
 
 
 def FREDx_pulse(times, start, scale, tau, xi, gamma, nu):
@@ -157,22 +145,7 @@ def FREDx_pulse(times, start, scale, tau, xi, gamma, nu):
          Output array containing the pulse.
 
     """
-    pow_1 = xi * (tau / (times - start))
-    pow_2 = xi * ((times - start) / tau)
-    norm  =   (xi ** ((2 * gamma * nu) / (gamma + nu) )
-            * (
-            + (gamma / nu) **(       nu / (gamma + nu))
-            + (gamma / nu) **((- gamma) / (gamma + nu)) ))
-
-    exp = ( - np.power( pow_1, gamma )
-            - np.power( pow_2, nu )
-            + norm
-            )
-    X   = np.where(times - start <= 0, MIN_FLOAT,
-            np.where(exp < MAX_EXP, np.exp( exp ), MAX_EXP))
-
-    rate = X * scale
-    return rate
+    pass
 
 
 def FREDx_pulse_unnorm(times, start, scale, tau, xi, gamma, nu):
@@ -211,17 +184,7 @@ def FREDx_pulse_unnorm(times, start, scale, tau, xi, gamma, nu):
          Output array containing the pulse.
 
     """
-    pow_1 = xi * (tau / (times - start))
-    pow_2 = xi * ((times - start) / tau)
-
-    exp   = ( - np.power( pow_1, gamma )
-              - np.power( pow_2, nu )
-            )
-    X   = np.where(times - start <= 0, MIN_FLOAT,
-            np.where(exp < MAX_EXP, np.exp( exp ), MAX_EXP))
-
-    rate = X * scale
-    return rate
+    pass
 
 
 def sine_gaussian(times, res_begin, sg_A, sg_lambda, sg_omega, sg_phi):
@@ -256,27 +219,16 @@ def sine_gaussian(times, res_begin, sg_A, sg_lambda, sg_omega, sg_phi):
          Output array containing the residual.
 
     """
-    s = (np.exp(- np.square((times - res_begin) / sg_lambda)) *
-         np.cos(sg_omega * times + sg_phi))
-    return sg_A * s
+    pass
 
 
 def modified_bessel(times, bes_A, bes_Omega, bes_s, res_begin, bes_Delta):
     """ Not Tested. """
-    b = np.where(times > res_begin + bes_Delta / 2.,
-            special.j0(bes_s * bes_Omega *
-           (- res_begin + times - bes_Delta / 2.) ),
-           (np.where(times < res_begin - bes_Delta / 2.,
-            special.j0(bes_Omega *
-           (res_begin - times - bes_Delta / 2.) ),
-           1)))
-    return bes_A * b
+    pass
 
 
 def exp_decay(times, tau, start):
-    dex = np.where(times - start <= 0, MIN_FLOAT,
-            np.exp( - (times - start) / (tau + MIN_FLOAT)))
-    return dex
+    pass
 
 def convolution_gaussian(times, start, scale, sigma, tau):
     r"""
@@ -307,10 +259,7 @@ def convolution_gaussian(times, start, scale, sigma, tau):
          Output array containing the convolution.
 
     """
-    s = np.mean(times)
-    conv  = convolve(gaussian_pulse(times, s, 1, sigma),
-                    exp_decay(times, tau, start), 'same')
-    return scale * conv
+    pass
 
 
 

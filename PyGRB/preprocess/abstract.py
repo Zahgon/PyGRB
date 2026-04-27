@@ -105,8 +105,8 @@ class SignalFramework(metaclass=ABCMeta):
         """ Creates background from bins of width greater than nominal
             resolution of 64ms. i.e. uses the larger 1024ms+ bins.
         """
-        return np.mean(self.rates[self.bin_widths > 0.065], axis=0)
+        pass
 
     def return_GRB(self):
         """ Creates a new GRB object with only bins and rates. """
-        return EmptyGRB(self.bin_left, self.bin_right, self.counts, **self.kwargs)
+        pass

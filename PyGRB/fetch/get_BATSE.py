@@ -59,33 +59,14 @@ class GetBATSEBurst():
             Returns the url to the desired trigger folder on the NASA server.
 
         """
-        zeroes    = '0' * (5 - len(str(self._trigger)))
-        trigger_5 =  f'{zeroes}{self._trigger}'
-        s = self._trigger - self._trigger % 200 + 1
-        t = '0' * (5 - len(str(s)))
-        start = f'{t}{s}'
-        e = s + 199
-        t = '0' * (5 - len(str(e)))
-        stop = f'{t}{e}'
-        return f'{self._base_string}{start}_{stop}/{trigger_5}_burst'
+        pass
 
     def download_file(self):
         """
         Concatenates the trigger folder url with the filename of the required
         datatype and requests the file from the NASA server.
         """
-        path = join(self._root, self._file_name)
-        if not exists(path):
-            remote = f'{self._url}/{self._file_name}'
-            try:
-                urllib.request.urlretrieve(remote, path)
-            except:
-                raise FileNotFoundError(
-                        f'The file:  << {self._file_name} >>  '
-                        f'does not exist at the specified url:\n'
-                        f'{remote}'
-                        f'This trigger has either been deleted, or is not a burst.')
-        self.path = path
+        pass
 
 if __name__ == '__main__':
     pass

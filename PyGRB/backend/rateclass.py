@@ -59,73 +59,21 @@ class PoissonRate(MakeKeys, bilbyLikelihood):
             The rate calculated for each x.
 
         """
-        rates = np.zeros(len(x))
-        for j in pulse_arr:
-            kwargs = { 'times' : x}
-            for key in key_list:
-                p_key       = f'{key}_{j}_{k}'
-                kwargs[key] = parameters[p_key]
-            rates += rate_function(**kwargs)
-        return rates
+        pass
 
     @staticmethod
     def calculate_rate_lens(x, parameters, pulse_arr, key_list, rate_function, k):
-        rates = np.zeros(len(x))
-        for j in pulse_arr:
-            kwargs   = { 'times' : x}
-            l_kwargs = { 'times' : x}
-            for key in key_list:
-                p_key           = f'{key}_{j}_{k}'
-                kwargs[key]     = parameters[p_key]
-                l_kwargs[key]   = parameters[p_key]
-            rates += rate_function(**kwargs)
-            try:
-                l_kwargs['start'] = l_kwargs['start'] + parameters['time_delay']
-            except:
-                pass
-            try:
-                l_kwargs['res_begin'] = l_kwargs['res_begin'] + parameters['time_delay']
-            except:
-                pass
-            rates += rate_function(**l_kwargs) * parameters['magnification_ratio']
-        return rates
+        pass
 
     def _sum_rates(self, x, parameters, return_rate):
-        rates = np.zeros(len(x))
-        for count_list, p_list, rate in zip(
-        self.rate_counts, self.param_lists, self.rate_lists):
-            rates+= return_rate(x, parameters, count_list, p_list, rate, self.c)
-        try:
-            rates += parameters[f'background_{self.c}']
-        except:
-            pass
-        return np.where(np.any(rates < 0.), 0, rates)
+        pass
 
 
     def log_likelihood(self):
-        if self.lens:
-            rate = self._sum_rates(self.x, self.parameters, self.calculate_rate_lens)
-        else:
-            rate = self._sum_rates(self.x, self.parameters, self.calculate_rate)
-
-        if not isinstance(rate, np.ndarray):
-            raise ValueError(
-                "Poisson rate function returns wrong value type! "
-                "Is {} when it should be numpy.ndarray".format(type(rate)))
-        elif np.any(rate < 0.):
-            raise ValueError(("Poisson rate function returns a negative",
-                              " value!"))
-        elif np.any(rate == 0.):
-            return -np.inf
-        else:
-            return np.sum(-rate + self.y * np.log(rate) - gammaln(self.y + 1))
+        pass
 
     def return_line_from_sample(self, sample_dict):
-        if self.lens:
-            rate = self._sum_rates(self.x, sample_dict, self.calculate_rate_lens)
-        else:
-            rate = self._sum_rates(self.x, sample_dict, self.calculate_rate)
-        return rate
+        pass
 
 if __name__ == '__main__':
     pass

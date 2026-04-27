@@ -67,25 +67,7 @@ class MultiPriors(MakePriors):
         self.populate_priors()
 
     def _make_constraints_multi(self, channels):
-        n = self.max_pulse + 1
-        l = self.residual_list
-        c_keys = ['a', 'b', 'c', 'd']
-        def constraint_function(parameters):
-            # accessing pulses directly by index
-            for c in c_keys:
-                for i in range(2, n):
-                    con_key = f'constraint_{i}_{c}'
-                    st_key1 = f'start_{i-1}_{c}'
-                    st_key2 = f'start_{i}_{c}'
-                    parameters[con_key] = parameters[st_key2] - parameters[st_key1]
-                # accessing residuals through list of residual positions
-                for k in range(1, len(l)):
-                    con_key = f'constraint_{l[k]}_{c}_res'
-                    st_key1 = f'res_begin_{l[k-1]}_{c}'
-                    st_key2 = f'res_begin_{l[k]}_{c}'
-                    parameters[con_key] = parameters[st_key2] - parameters[st_key1]
-                return parameters
-        return constraint_function
+        pass
 
 if __name__ == '__main__':
     pass

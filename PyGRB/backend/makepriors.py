@@ -60,23 +60,7 @@ class MakePriors(MakeKeys):
         self.populate_priors()
 
     def _make_constraints(self):
-        n = self.max_pulse + 1
-        l = self.residual_list
-        def constraint_function(parameters):
-            # accessing pulses directly by index
-            for i in range(2, n):
-                con_key = f'constraint_{i}_{self.c}'
-                st_key1 = f'start_{i-1}_{self.c}'
-                st_key2 = f'start_{i}_{self.c}'
-                parameters[con_key] = parameters[st_key2] - parameters[st_key1]
-            # accessing residuals through list of residual positions
-            for k in range(1, len(l)):
-                con_key = f'constraint_{l[k]}_{self.c}_res'
-                st_key1 = f'res_begin_{l[k-1]}_{self.c}'
-                st_key2 = f'res_begin_{l[k]}_{self.c}'
-                parameters[con_key] = parameters[st_key2] - parameters[st_key1]
-            return parameters
-        return constraint_function
+        pass
 
     def populate_priors(self):
         """
@@ -88,122 +72,11 @@ class MakePriors(MakeKeys):
         just make an overwrite prior function later
 
         """
-        for key in self.keys:
-            # find integer in key and put in label
-            n = ''.join([char for char in key if char.isdigit()])
-            self._make_prior(key, n, key[-1])
+        pass
 
     def _make_prior(self, key: str, n: str, k: str):
         # where n is an integer given in string format.
-        if key == f'background_{k}':
-            self.priors[key] = bilbyLogUniform(
-                minimum=self.priors_bg_lo,
-                maximum=self.priors_bg_hi,
-                latex_label = f'B {k}',
-                unit='counts / sec')
-
-        elif key == 'time_delay':
-            self.priors[key] = bilbyUniform(
-                minimum=self.priors_td_lo,
-                maximum=self.priors_td_hi,
-                latex_label='$\\Delta t$',
-                unit=' seconds ')
-            ## throw error if self.lens is False
-
-        elif key == 'magnification_ratio':
-            self.priors[key] = bilbyUniform(
-                minimum=self.priors_mr_lo,
-                maximum=self.priors_mr_hi,
-                latex_label='$\\Delta \\mu$',
-                unit=' ')
-            ## throw error if self.lens is False
-
-        elif 'start' in key:
-            self.priors[key] = bilbyUniform(
-                minimum=self.priors_pulse_start,
-                maximum=self.priors_pulse_end,
-                latex_label=f'$\\Delta_{n} {k}$', unit='sec')
-            if int(n) > 1:
-                c_key = f'constraint_{n}_{k}'
-                self.priors[c_key] = bilbyConstraint(
-                    minimum=0,
-                    maximum=float(self.priors_pulse_end -
-                                  self.priors_pulse_start))
-
-        elif 'scale' in key:
-            self.priors[key] = bilbyLogUniform(
-                minimum=self.priors_scale_min,
-                maximum=self.priors_scale_max,
-                latex_label=f'$A_{n} {k}$', unit='counts / sec')
-
-        elif 'tau' in key:
-            self.priors[key] = bilbyLogUniform(
-                minimum=self.priors_tau_lo,
-                maximum=self.priors_tau_hi,
-                latex_label = f'$\\tau_{n} {k}$', unit=' ')
-
-        elif 'xi' in key:
-            self.priors[key] = bilbyLogUniform(
-                minimum=self.priors_xi_lo,
-                maximum=self.priors_xi_hi,
-                latex_label=f'$\\xi_{n} {k}$', unit=' ')
-
-        elif 'gamma' in key:
-            self.priors[key] = bilbyLogUniform(
-                minimum=self.priors_gamma_min,
-                maximum=self.priors_gamma_max,
-                latex_label=f'$\\gamma_{n} {k}$', unit=' ')
-
-        elif 'nu' in key:
-            self.priors[key] = bilbyLogUniform(
-                minimum=self.priors_nu_min,
-                maximum=self.priors_nu_max,
-                latex_label=f'$\\nu_{n} {k}$', unit=' ')
-
-        elif 'sigma' in key:
-            self.priors[key] = bilbyLogUniform(
-                minimum = self.priors_sigma_lo,
-                maximum = self.priors_sigma_hi,
-                latex_label= f'$\\sigma_{n} {k}$', unit = ' ')
-
-        elif 'begin' in key:
-            self.priors[key] = bilbyUniform(
-                minimum=self.priors_pulse_start,
-                maximum=self.priors_pulse_end,
-                latex_label=f'$\\delta_{n} {k}$', unit='sec')
-            if int(n) > 1:
-                c_key = f'constraint_{n}_{k}_res'
-                self.priors[c_key] = bilbyConstraint(
-                    minimum=0,
-                    maximum=float(self.priors_pulse_end -
-                                  self.priors_pulse_start))
-
-        elif 'sg_A' in key:
-            self.priors[key] = bilbyLogUniform(1e0, 1e3,
-                                latex_label=f'res $A_{n} {k}$')
-        elif 'sg_lambda' in key:
-            self.priors[key] = bilbyLogUniform(1e-3, 1e3,
-                                latex_label = f'res $\\lambda_{n} {k}$')
-        elif 'sg_omega' in key:
-            self.priors[key] = bilbyLogUniform(1e-3, 1e4,
-                                latex_label = f'res $\\omega_{n} {k}$')
-        elif 'sg_phi' in key:
-            self.priors[key] = bilbyUniform(-np.pi, np.pi,
-                                latex_label = f'res $\\phi_{n} {k}$')
-        elif 'bes_A' in key:
-            self.priors[key] = bilbyLogUniform(1e-1, 1e6,
-                                latex_label = f'res $A_{n} {k}$')
-        elif 'bes_Omega' in key:
-            self.priors[key] = bilbyLogUniform(1e-3, 1e3,
-                                latex_label = f'res $\\Omega_{n} {k}$')
-        elif 'bes_s' in key:
-            self.priors[key] = bilbyLogUniform(1e-3, 1e3,
-                                latex_label = f'res $s_{n} {k}$')
-        elif 'bes_Delta' in key:
-            self.priors[key] = bilbyUniform(-np.pi, np.pi,
-                                latex_label = f'res $\\Delta_{n} {k}$')
-        else:
-            raise Exception(f'Key not found : {key}')
+        pass
 
     def return_prior_dict(self):
         """
@@ -211,7 +84,7 @@ class MakePriors(MakeKeys):
         returns dict of priors
 
         """
-        return self.priors
+        pass
 
 if __name__ == '__main__':
     pass
